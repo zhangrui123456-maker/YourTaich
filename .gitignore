@@ -1,0 +1,72 @@
+# --- 运行时与构建产物（体积大，按 Release 资产分发） ---
+app/android/app/src/main/assets/runtime/
+app/android/app/src/main/jniLibs/
+runtime/cache/
+runtime/work/
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- 服务端 ---
+server/node_modules/
+server/.next/
+server/.turbo/
+server/data/
+server/auth.json
+server/core-plugins/**/dist/
+server/.env
+server/.env.*
+!server/.env.example
+
+# --- Flutter / Dart ---
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+.vscode/
+*.log
+
+# --- Android ---
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/android/app/release/
+app/android/app/debug/
+app/android/app/.cxx/
+captures/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- 系统 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- 本地冒烟与截图 ---
+build/shot-*.png
+
+# --- 本地杂项（不参与发布） ---
+/LearnHarness-*-setup.exe
+/build-activity.log
+/capture/
+/feed.json
+/craft.json
+/questions.json
+/transcript.json
+/usage.json
+/inbox/
+/investigation.cany
+/legacy-rust-shell/
+/reference/

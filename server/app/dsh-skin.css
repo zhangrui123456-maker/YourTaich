@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   DSH-Go skin for YourTaich
+   --------------------------------------------------------------------------
+   A presentation-only layer over the LearnHarness web runtime. It changes
+   no protocol, no plugin contract and no DOM hooks: the same test ids,
+   data attributes and Tailwind classes stay in place. The vocabulary is
+   dsh-Go's: a lavender-tinted page, white cards with 20–26px corners,
+   one blue action color, system sans throughout, and floating chrome.
+   ========================================================================== */
+
+:root {
+	--lh-shadow-card: 0 1px 2px rgba(24, 30, 52, 0.04), 0 10px 30px rgba(24, 30, 52, 0.07);
+	--lh-shadow-float: 0 2px 8px rgba(24, 30, 52, 0.06), 0 20px 50px rgba(24, 30, 52, 0.13);
+	--lh-shadow-chip: 0 1px 3px rgba(24, 30, 52, 0.08);
+	--lh-card-radius: 22px;
+	--lh-sheet-radius: 28px;
+	--lh-tint: color-mix(in oklab, var(--lh-brand) 8%, transparent);
+	--lh-tint-strong: color-mix(in oklab, var(--lh-brand) 14%, transparent);
+}
+
+.dark {
+	--lh-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.35);
+	--lh-shadow-float: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.45);
+	--lh-shadow-chip: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+::selection {
+	background: color-mix(in oklab, var(--lh-brand) 26%, transparent);
+}
+
+/* Keep chrome readable on a phone: no 11px uppercase mono labels. */
+.font-ui {
+	letter-spacing: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Shell
+   -------------------------------------------------------------------------- */
+.lh-app-shell {
+	background: transparent;
+}
+
+[data-session-surface] {
+	background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Top bar — a transparent band of floating pills, no dividing line
+   -------------------------------------------------------------------------- */
+.dsh-topbar {
+	height: 64px;
+	border: 0 !important;
+	background: transparent;
+	padding: 12px 12px 6px;
+	gap: 10px;
+}
+
+.dsh-topbar [data-slot="button"][data-size="icon"] {
+	width: 40px;
+	height: 40px;
+	border-radius: 999px;
+	background: var(--card);
+	color: var(--foreground);
+	box-shadow: var(--lh-shadow-chip);
+}
+
+.dsh-topbar [data-slot="button"][data-size="icon"]:active {
+	transform: scale(0.94);
+}
+
+.dsh-title-pill {
+	display: flex;
+	overflow: hidden;
+	min-width: 0;
+	max-width: min(62vw, 26rem);
+	align-items: center;
+	gap: 8px;
+	border-radius: 999px;
+	background: var(--card);
+	padding: 6px 14px 7px;
+	box-shadow: var(--lh-shadow-chip);
+}
+
+.dsh-session-title {
+	font-family: var(--font-ui);
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+	color: var(--foreground);
+}
+
+.dsh-title-sub {
+	font-size: 11px;
+	line-height: 1.2;
+	color: var(--muted-foreground);
+	white-space: nowrap;
+}
+
+.dsh-topbar .dsh-top-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	border-radius: 999px;
+	background: var(--card);
+	padding: 6px 10px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--muted-foreground);
+	box-shadow: var(--lh-shadow-chip);
+	border: 0;
+}
+
+.dsh-topbar .dsh-top-chip[data-active="true"] {
+	color: var(--lh-brand);
+	background: color-mix(in oklab, var(--color-card) 82%, var(--lh-brand));
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar / phone drawer
+   -------------------------------------------------------------------------- */
+.dsh-sidebar {
+	width: 100%;
+	border: 0;
+	/* Flat, like the drawer in DSH Go. A gradient here painted a diagonal
+	   seam through the new-session buttons on Chromium's mobile compositor. */
+	background: var(--background);
+	box-shadow: var(--lh-shadow-float);
+}
+
+@media (max-width: 767.98px) {
+	.dsh-sidebar {
+		border-radius: 0 var(--lh-sheet-radius) var(--lh-sheet-radius) 0;
+	}
+}
+
+.dsh-sidebar-head {
+	padding: 14px 16px 8px;
+}
+
+.dsh-sidebar-brand {
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	color: var(--foreground);
+}
+
+.dsh-sidebar-section {
+	padding: 10px 2px 2px;
+	font-size: 12px;
+	font-weight: 650;
+	letter-spacing: 0.02em;
+	text-transform: none;
+	color: var(--muted-foreground);
+}
+
+.dsh-sidebar [data-testid="new-session"],
+.dsh-sidebar [data-testid="new-session-practice"] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: auto;
+	min-height: 44px;
+	/* The w-full these buttons ship with would add these margins to the
+	   container width and push the right edge under the drawer's clip. */
+	margin: 4px 4px;
+	padding: 0 16px;
+	border-radius: 16px;
+	font-size: 15px;
+	font-weight: 650;
+	letter-spacing: 0;
+	text-transform: none;
+	transition: transform 120ms ease, background 120ms ease;
+}
+
+.dsh-sidebar [data-testid="new-session"] {
+	background: var(--lh-brand);
+	color: var(--lh-brand-ink);
+	box-shadow: 0 8px 20px color-mix(in oklab, var(--lh-brand) 28%, transparent);
+}
+
+.dsh-sidebar [data-testid="new-session"]:active {
+	transform: scale(0.985);
+}
+
+.dsh-sidebar [data-testid="new-session-practice"] {
+	background: color-mix(in oklab, var(--lh-brand) 9%, var(--card));
+	color: var(--foreground);
+}
+
+.dsh-sidebar [data-testid="new-session"] svg,
+.dsh-sidebar [data-testid="new-session-practice"] svg {
+	width: 18px;
+	height: 18px;
+}
+
+.dsh-sidebar [data-testid="session-search"] {
+	height: 38px;
+	border: 0;
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--muted) 80%, transparent);
+	padding-left: 34px;
+	font-size: 14px;
+	box-shadow: none;
+}
+
+.dsh-sidebar [data-testid="session-search"]::placeholder {
+	color: var(--muted-foreground);
+	opacity: 0.8;
+}
+
+.dsh-sidebar [data-testid="session-row"],
+.dsh-sidebar [data-testid="session-row-kbd"],
+.dsh-sidebar [data-testid="session-rename-row"] {
+	min-height: 54px;
+	margin: 2px 8px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	padding-right: 12px;
+	border-radius: 14px;
+	background: transparent;
+	transition: background 120ms ease, transform 120ms ease;
+}
+
+.dsh-sidebar [data-testid="session-row"]:active,
+.dsh-sidebar [data-testid="session-row-kbd"]:active {
+	transform: scale(0.99);
+}
+
+.dsh-sidebar [data-testid="session-row"].bg-accent,
+.dsh-sidebar [data-testid="session-row-kbd"].bg-accent {
+	background: var(--lh-tint-strong);
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--lh-brand) 18%, transparent);
+}
+
+.dsh-sidebar [data-testid="session-row"] span.block.truncate {
+	font-size: 14.5px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.dsh-sidebar [data-testid="session-row"] .text-xs {
+	font-size: 12px;
+	color: var(--muted-foreground);
+}
+
+.dsh-sidebar [data-testid="settings-entry"] {
+	display: flex;
+	width: 100%;
+	min-height: 46px;
+	align-items: center;
+	gap: 10px;
+	border-radius: 14px;
+	background: var(--secondary);
+	padding: 0 14px;
+	font-size: 14.5px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--foreground);
+}
+
+.dsh-sidebar [data-testid="settings-entry"] svg {
+	width: 18px;
+	height: 18px;
+	color: var(--muted-foreground);
+}
+
+/* The phone drawer's dimmer is a soft veil, not a black wall. */
+.fixed.inset-0.z-40.bg-black\/40 {
+	background: rgba(18, 22, 38, 0.32) !important;
+	backdrop-filter: blur(2px);
+}
+
+/* --------------------------------------------------------------------------
+   Home — a floating creation card over the graph
+   -------------------------------------------------------------------------- */
+.dsh-home-hero {
+	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 0 24px;
+	text-align: center;
+}
+
+.dsh-home-hero h1 {
+	font-family: var(--font-ui);
+	font-size: 30px;
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	color: var(--foreground);
+}
+
+.dsh-home-hero p {
+	font-size: 14.5px;
+	color: var(--muted-foreground);
+}
+
+/* --------------------------------------------------------------------------
+   Composer — one floating white capsule (home + chat)
+   -------------------------------------------------------------------------- */
+.dsh-composer-shell {
+	border: 0 !important;
+	border-radius: 26px !important;
+	background: var(--card) !important;
+	box-shadow: var(--lh-shadow-float) !important;
+}
+
+[data-attachment-composer].dsh-composer-shell,
+form.dsh-composer-shell {
+	padding: 6px !important;
+}
+
+.dsh-composer-shell [data-testid="composer"],
+.dsh-composer-shell form {
+	padding: 0;
+	gap: 6px;
+	align-items: flex-end;
+}
+
+.dsh-composer-shell [data-file-path-input],
+.dsh-composer-shell textarea {
+	font-family: var(--font-ui) !important;
+	font-size: 17px !important;
+	line-height: 1.45 !important;
+	padding: 10px 8px 10px 6px !important;
+}
+
+.dsh-composer-shell [data-slot="button"][data-size="icon"],
+.dsh-composer-shell button[aria-label="Attach files"] {
+	width: 40px;
+	height: 40px;
+	border-radius: 999px;
+	color: var(--muted-foreground);
+}
+
+.dsh-composer-shell button[aria-label="Send"],
+.dsh-composer-shell button[aria-label="Stop"],
+.dsh-composer-shell button[aria-label="Start session"] {
+	width: 42px !important;
+	height: 42px !important;
+	border-radius: 999px !important;
+	background: var(--lh-brand) !important;
+	color: var(--lh-brand-ink) !important;
+	box-shadow: 0 6px 16px color-mix(in oklab, var(--lh-brand) 30%, transparent);
+}
+
+.dsh-composer-shell button[aria-label="Send"]:disabled,
+.dsh-composer-shell button[aria-label="Stop"]:disabled,
+.dsh-composer-shell button[aria-label="Start session"]:disabled {
+	background: var(--secondary) !important;
+	color: var(--muted-foreground) !important;
+	box-shadow: none;
+	opacity: 1 !important;
+}
+
+/* The question sheet's submit action is a wide brand pill. */
+[data-testid="question-dock"] button[type="submit"] {
+	height: 40px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--lh-brand);
+	padding: 0 18px;
+	font-size: 14px;
+	font-weight: 650;
+	color: var(--lh-brand-ink);
+	box-shadow: 0 6px 16px color-mix(in oklab, var(--lh-brand) 26%, transparent);
+}
+
+[data-testid="question-dock"] button[type="submit"]:disabled {
+	background: var(--secondary);
+	color: var(--muted-foreground);
+	box-shadow: none;
+}
+
+.dsh-dock.pointer-events-none {
+	background: transparent;
+}
+
+/* The inner dock is the opaque floor of the transcript: nothing may read
+   through the composer and its stats row. */
+.dsh-dock.relative {
+	background: var(--background);
+}
+
+.dsh-dock > .bg-gradient-to-t {
+	background: linear-gradient(to top, var(--background) 10%, color-mix(in oklab, var(--background) 82%, transparent) 56%, transparent) !important;
+	height: 72px;
+}
+
+/* --------------------------------------------------------------------------
+   Transcript
+   -------------------------------------------------------------------------- */
+[data-session-surface] [data-testid="user-message"] {
+	display: flex;
+	justify-content: flex-end;
+	width: 100%;
+	margin: 6px 0;
+	border: 0;
+	background: transparent;
+	padding: 0;
+}
+
+[data-session-surface] [data-testid="user-message"] > .dsh-user-bubble {
+	max-width: 84%;
+	border-radius: 22px 22px 6px 22px;
+	background: color-mix(in oklab, var(--lh-brand) 12%, var(--card));
+	padding: 12px 16px 13px;
+	box-shadow: var(--lh-shadow-chip);
+}
+
+[data-session-surface] [data-testid="user-message"] .lh-prose {
+	font-size: 16.5px;
+	line-height: 1.5;
+}
+
+.dsh-user-label {
+	margin-bottom: 3px;
+	font-size: 11px;
+	font-weight: 650;
+	letter-spacing: 0.02em;
+	color: color-mix(in oklab, var(--lh-brand) 72%, var(--muted-foreground));
+}
+
+[data-session-surface] [data-testid="user-message"] .lh-prose {
+	color: var(--foreground);
+}
+
+/* Assistant prose: the same reading register, no container. */
+[data-session-surface] .lh-prose {
+	font-size: 17px;
+	line-height: 1.62;
+}
+
+[data-session-surface] .lh-prose :where(p) {
+	margin-block: 0.7em;
+}
+
+/* Tool / artifact cards share one soft white card language. */
+[data-session-surface] [data-testid="tool-card"],
+[data-session-surface] [data-testid="tool-call-card"],
+[data-session-surface] [data-testid="artifact-card"],
+[data-session-surface] [data-slot="card"] {
+	border: 0;
+	border-radius: var(--lh-card-radius);
+	background: var(--card);
+	box-shadow: var(--lh-shadow-card);
+}
+
+/* Reasoning collapses into a quiet pill line. */
+[data-session-surface] [data-testid="reasoning"],
+[data-session-surface] [data-testid="thinking-block"] {
+	border: 0;
+	border-radius: 18px;
+	background: color-mix(in oklab, var(--card) 72%, transparent);
+	padding: 10px 14px;
+	box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Settings — a full-bleed sheet on phones, grouped cards on desktop
+   -------------------------------------------------------------------------- */
+.dsh-settings {
+	border: 0 !important;
+	border-radius: var(--lh-sheet-radius) !important;
+	background: var(--background) !important;
+	box-shadow: var(--lh-shadow-float) !important;
+}
+
+@media (max-width: 767.98px) {
+	.dsh-settings {
+		border-radius: 0 !important;
+		background: var(--background) !important;
+	}
+}
+
+.dsh-settings > header {
+	height: 64px;
+	border: 0;
+	padding: 0 18px;
+	background: transparent;
+}
+
+.dsh-settings > header h2 {
+	font-family: var(--font-ui);
+	font-size: 24px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.dsh-settings [data-testid="settings-close"] {
+	width: 38px;
+	height: 38px;
+	border-radius: 999px;
+	background: var(--card);
+	box-shadow: var(--lh-shadow-chip);
+}
+
+.dsh-settings-nav {
+	border: 0 !important;
+	background: transparent;
+	padding: 6px 12px 10px !important;
+	gap: 6px !important;
+}
+
+.dsh-settings-nav button {
+	border-radius: 999px !important;
+	padding: 9px 14px !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	white-space: nowrap;
+	color: var(--muted-foreground);
+	background: transparent;
+}
+
+.dsh-settings-nav button[data-active="true"],
+.dsh-settings-nav button.bg-accent {
+	background: var(--lh-brand) !important;
+	color: var(--lh-brand-ink) !important;
+}
+
+@media (max-width: 767.98px) {
+	/* Six sections do not fit one phone row. Wrap into two calm rows
+	   instead of clipping Graph/Keyboard/General off the right edge. */
+	.dsh-settings-nav {
+		height: auto !important;
+		flex-wrap: wrap;
+		overflow: visible !important;
+		padding: 2px 16px 12px !important;
+		border-bottom: 0 !important;
+		row-gap: 4px !important;
+	}
+	.dsh-settings-nav button {
+		padding: 7px 11px !important;
+		font-size: 13.5px !important;
+	}
+	.dsh-settings-nav button svg {
+		width: 15px;
+		height: 15px;
+	}
+	/* The desktop list uses <hr> to separate plugin sections; in the
+	   phone's wrapped chip row they read as stray hairlines. */
+	.dsh-settings-nav hr {
+		display: none;
+	}
+}
+
+.dsh-settings-content {
+	padding: 4px 0 28px;
+}
+
+/* Grouped rows: every settings card gets DSH-Go's sheet radius. */
+.dsh-settings-content .rounded-sm.border,
+.dsh-settings-content .rounded-md.border,
+.dsh-settings-content .rounded-lg.border {
+	border-color: transparent;
+	border-radius: 18px;
+	background: var(--card);
+	box-shadow: var(--lh-shadow-card);
+}
+
+.dsh-settings-content h3,
+.dsh-settings-content h2 {
+	font-family: var(--font-ui);
+	font-weight: 750;
+	letter-spacing: -0.02em;
+}
+
+.dsh-settings-content .font-title {
+	font-family: var(--font-ui);
+}
+
+/* --------------------------------------------------------------------------
+   Menus, popovers, dialogs — floating white cards
+   -------------------------------------------------------------------------- */
+[data-lh-menu] {
+	border: 0 !important;
+	border-radius: 20px !important;
+	background: var(--card) !important;
+	box-shadow: var(--lh-shadow-float) !important;
+	padding: 6px !important;
+}
+
+[data-lh-menu] button,
+[data-lh-menu] [role="menuitem"] {
+	border-radius: 12px !important;
+}
+
+[role="dialog"] {
+	border-radius: var(--lh-sheet-radius);
+}
+
+/* First-run setup is a bottom sheet on a phone, like DSH Go's dialogs. */
+@media (max-width: 767.98px) {
+	[data-testid="setup-backdrop"] {
+		align-items: flex-end !important;
+		background: rgb(18 22 38 / 0.34) !important;
+		backdrop-filter: blur(3px);
+	}
+	[data-testid="setup-dialog"] {
+		width: 100% !important;
+		max-width: 100% !important;
+		max-height: 88dvh !important;
+		border: 0 !important;
+		border-radius: 28px 28px 0 0 !important;
+		box-shadow: 0 -24px 60px rgb(16 20 32 / 0.22) !important;
+		padding-bottom: env(safe-area-inset-bottom);
+	}
+}
+
+/* Bottom-sheet feeling for the phone's floating menus. */
+@media (max-width: 767.98px) {
+	[data-lh-menu] {
+		border-radius: 22px !important;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Chains overlay — a full sheet, never a hazy pane over the graph
+   -------------------------------------------------------------------------- */
+[data-testid="chain-table-overlay"] {
+	background: var(--background) !important;
+	backdrop-filter: none !important;
+}
+
+[data-testid="chain-table-overlay"] [data-testid="chain-table-search"] {
+	height: 38px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--card);
+	box-shadow: var(--lh-shadow-chip);
+	font-size: 13px;
+}
+
+[data-testid="chain-table-overlay"] [data-testid="chain-table-close"] {
+	border: 0;
+	border-radius: 999px;
+	background: var(--card);
+	box-shadow: var(--lh-shadow-chip);
+}
+
+@media (max-width: 767.98px) {
+	/* The count, folder button, search and close cannot share one phone
+	   row with a 224px search field. Keep search + close; the count and
+	   folder action stay available on wider screens. */
+	[data-testid="chain-table"] .dsh-topbar > span.flex-1 {
+		display: none;
+	}
+	[data-testid="chain-table"] .dsh-topbar > div.relative {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	[data-testid="chain-table"] [data-testid="chain-table-search"] {
+		width: 100% !important;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Controls
+   -------------------------------------------------------------------------- */
+[data-slot="button"] {
+	border-radius: 13px;
+	font-weight: 600;
+	transition: background 120ms ease, color 120ms ease, transform 120ms ease, opacity 120ms ease;
+}
+
+[data-slot="button"]:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+input,
+textarea {
+	font-family: var(--font-ui);
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: var(--muted-foreground);
+	opacity: 0.85;
+}
+
+/* Native select/checkbox accents follow the brand. */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+progress {
+	accent-color: var(--lh-brand);
+}
+
+/* Inline code keeps the mono face but gets the soft tint. */
+[data-streamdown="inline-code"] {
+	border-radius: 7px;
+	border-color: transparent;
+	background: color-mix(in oklab, var(--muted) 72%, transparent);
+}
+
+[data-streamdown="code-block"] {
+	border-radius: 18px;
+	border-color: transparent;
+	background: color-mix(in oklab, var(--muted) 88%, transparent);
+}
+
+/* Links use the action color, not the body ink. */
+.lh-prose :where(a) {
+	color: var(--lh-brand);
+	text-underline-offset: 3px;
+}
+
+/* Tables round like cards. */
+[data-streamdown="table"] {
+	border-radius: 16px;
+	overflow: hidden;
+	border-color: var(--border);
+}
+
+/* Safe, comfortable touch targets. */
+@media (pointer: coarse) {
+	button,
+	[role="button"],
+	a {
+		-webkit-tap-highlight-color: transparent;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Under-composer control row — quiet floating chips
+   -------------------------------------------------------------------------- */
+[data-testid="stats-bar"] {
+	gap: 8px;
+	padding: 10px 2px 0;
+	font-size: 12.5px;
+}
+
+[data-testid="stats-bar"] [data-testid="home-mode-switch"] {
+	border: 0;
+	border-radius: 999px;
+	background: var(--card);
+	padding: 3px;
+	box-shadow: var(--lh-shadow-chip);
+}
+
+[data-testid="stats-bar"] [data-testid="home-mode-switch"] button {
+	border-radius: 999px;
+	padding: 5px 11px;
+	font-size: 12px;
+	font-weight: 650;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+[data-testid="stats-bar"] [data-testid="home-mode-switch"] button.bg-accent {
+	background: var(--lh-tint-strong);
+	color: var(--lh-brand);
+}
+
+[data-testid="stats-bar"] [data-testid="dictate"],
+[data-testid="stats-bar"] button[aria-label*="Dictat" i] {
+	width: auto;
+	min-width: 0;
+	height: 30px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--card);
+	padding: 0 14px;
+	box-shadow: var(--lh-shadow-chip);
+	color: var(--muted-foreground);
+	font-size: 12.5px;
+}
+
+[data-testid="stats-bar"] [data-testid="model-control"] {
+	gap: 6px;
+}
+
+[data-testid="stats-bar"] [data-testid="stats-model"],
+[data-testid="stats-bar"] [data-testid="stats-thinking"] {
+	height: 30px;
+	border: 0;
+	background: var(--card);
+	padding: 0 9px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--muted-foreground);
+	box-shadow: var(--lh-shadow-chip);
+	white-space: nowrap;
+}
+
+[data-testid="stats-bar"] {
+	gap: 8px;
+}
+
+/* A long model id must truncate inside the pill, never wrap into a
+   two-line chip (Chinese fonts are wider than Source Sans 3). */
+[data-testid="stats-bar"] [data-testid="stats-model"] {
+	min-width: 0;
+}
+
+[data-testid="stats-bar"] [data-testid="stats-model"] > span:first-child {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* At phone width the stats row has no room for the dictation capsule;
+   squeezed it renders as a stray 1px border. Home keeps its own button. */
+@media (max-width: 767.98px) {
+	[data-testid="stats-bar"] [data-testid="dictation-toggle"] {
+		display: none;
+	}
+}
+
+[data-testid="stats-bar"] [data-testid="stats-summary"] {
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   Settings content labels — sentence case, no mono all-caps
+   -------------------------------------------------------------------------- */
+.dsh-settings-content h3,
+.dsh-settings-content h4 {
+	font-family: var(--font-ui);
+	font-weight: 700;
+	text-transform: none;
+	letter-spacing: -0.01em;
+}
+
+.dsh-settings-content .uppercase {
+	text-transform: none;
+	letter-spacing: 0.01em;
+	font-size: 12px;
+	font-weight: 650;
+	color: var(--muted-foreground);
+}
+
+/* The settings close button rides the safe area. */
+.dsh-settings > header {
+	padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* Home / new-session drawer toggle on the phone: a floating white circle.
+   (TopBar already styles icon buttons; this keeps the empty home header's
+   toggle from sitting directly on the graph.) */
+.dsh-topbar > span.lh-no-drag > [data-slot="button"][data-size="icon"] {
+	background: var(--card);
+}
+
+/* The empty graph / new-session copy gets DSH-Go's calm scale. */
+[data-testid="conversation-empty-state"] h2,
+.dsh-empty-title {
+	font-family: var(--font-ui);
+	font-size: 22px;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+}
+
+.dsh-brand-tile {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	place-items: center;
+	border-radius: 11px;
+	background: linear-gradient(145deg, color-mix(in oklab, var(--lh-brand) 88%, white), var(--lh-brand));
+	color: var(--lh-brand-ink);
+	font-family: var(--font-ui);
+	font-size: 19px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	box-shadow: 0 4px 12px color-mix(in oklab, var(--lh-brand) 30%, transparent);
+}
+
+.dsh-brand-mark {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+
+/* Phone top bar: the title owns the row; chips shrink to their glyphs. */
+@media (max-width: 767.98px) {
+	.dsh-topbar .dsh-title-pill {
+		flex: 1 1 auto;
+		max-width: none;
+	}
+
+	.dsh-topbar > div.flex-1 {
+		flex: 0 0 2px;
+	}
+
+	.dsh-topbar [data-testid="plan-chip"] {
+		width: 38px;
+		height: 38px;
+		padding: 0;
+		gap: 0;
+		font-size: 0;
+		justify-content: center;
+	}
+
+	.dsh-topbar [data-testid="plan-chip"] svg {
+		width: 17px;
+		height: 17px;
+	}
+
+	.dsh-topbar [data-testid="phase-chip"] {
+		font-size: 11px;
+		font-weight: 650;
+		letter-spacing: 0;
+		text-transform: none;
+		padding: 0 8px;
+		height: 32px;
+	}
+}
+
+@media (max-width: 420px) {
+	.dsh-topbar .dsh-title-sub {
+		display: none;
+	}
+}
+
+/* The dock clears the home indicator without floating above it. */
+.dsh-dock.relative {
+	padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+/* Reasoning: a quiet capsule line, DSH-Go's "已完成 · 3 次工具调用". */
+[data-session-surface] .dsh-reason-trigger {
+	width: fit-content;
+	max-width: 100%;
+	min-height: 34px;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--card) 72%, transparent);
+	padding: 0 12px;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 650;
+	letter-spacing: 0.01em;
+	color: var(--muted-foreground);
+}
+
+[data-session-surface] .dsh-reason-trigger:hover {
+	background: var(--card);
+	color: var(--foreground);
+}
+
+[data-session-surface] .dsh-reason-trigger p {
+	font-size: inherit;
+	line-height: 1;
+}
+
+/* Separators between thinking steps are hairlines, not fences. */
+[data-session-surface] [data-slot="separator"] {
+	background: color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+/* Tool calls: one soft row per call, not a bordered terminal box. */
+[data-session-surface] details[data-testid="tool-call-card"],
+[data-session-surface] details[data-testid="live-tool-card"] {
+	width: 100%;
+	max-width: none;
+	margin: 4px 0;
+	border-radius: 15px;
+	background: color-mix(in oklab, var(--card) 78%, transparent);
+	padding: 0 12px;
+	transition: background 120ms ease;
+}
+
+[data-session-surface] details[data-testid="tool-call-card"] > summary,
+[data-session-surface] details[data-testid="live-tool-card"] > summary {
+	min-height: 38px;
+	gap: 8px;
+	font-size: 12.5px;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+[data-session-surface] details[data-testid="tool-call-card"] > summary > span:first-child,
+[data-session-surface] details[data-testid="live-tool-card"] > summary > span:first-child {
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: 650;
+	color: var(--foreground);
+	opacity: 0.82;
+}
+
+[data-session-surface] details[data-testid="tool-call-card"] > div,
+[data-session-surface] details[data-testid="live-tool-card"] > div {
+	border: 0;
+	background: transparent;
+	padding: 0 0 10px;
+}
+
+/* Artifact / dispatch cards share the 20px sheet radius. */
+[data-session-surface] .rounded-xl.border.bg-card,
+[data-session-surface] .rounded-2xl.border.bg-card:not([data-attachment-composer]) {
+	border-color: transparent;
+	box-shadow: var(--lh-shadow-card);
+}
+
+/* --------------------------------------------------------------------------
+   Question sheet — a DSH-Go card: big prompt, soft option rows
+   -------------------------------------------------------------------------- */
+[data-testid="question-dock"] .uppercase {
+	text-transform: none;
+	letter-spacing: 0.02em;
+	font-size: 12px;
+	font-weight: 650;
+	color: var(--muted-foreground);
+}
+
+[data-testid="question-dock"] .mb-3.font-medium {
+	font-family: var(--font-ui);
+	font-size: 19px;
+	line-height: 1.45;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+}
+
+[data-testid="question-dock"] .mb-3.text-sm {
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+[data-testid="question-dock"] .rounded-lg.border {
+	border-color: transparent;
+	border-radius: 16px;
+	background: color-mix(in oklab, var(--secondary) 62%, transparent);
+	padding: 11px 13px;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+[data-testid="question-dock"] .rounded-lg.border:hover {
+	background: var(--secondary);
+}
+
+[data-testid="question-dock"] .rounded-lg.border.border-primary,
+[data-testid="question-dock"] .rounded-lg.border[aria-checked="true"] {
+	background: var(--lh-tint-strong);
+	box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--lh-brand) 55%, transparent);
+}
+
+[data-testid="question-dock"] [data-option-letter] {
+	font-size: 11px;
+	font-weight: 700;
+}
+
+[data-testid="question-dock"] [role="group"],
+[data-testid="question-dock"] [role="radiogroup"] {
+	gap: 8px;
+}
+
+[data-testid="question-dock"] [data-testid="confidence-track"] {
+	height: 20px;
+}
+
+[data-testid="question-dock"] [data-testid="confidence-rail"] {
+	height: 6px;
+	border: 0;
+	background: color-mix(in oklab, var(--muted-foreground) 24%, transparent);
+}
+
+[data-testid="question-dock"] [data-testid="confidence-slider"] {
+	accent-color: var(--lh-brand);
+}
+
+[data-testid="question-dock"] textarea {
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+/* Answered cards and their option rows read as the same sheet. */
+[data-testid="answered-card"] {
+	border: 0;
+	border-radius: var(--lh-card-radius);
+	background: var(--card);
+	box-shadow: var(--lh-shadow-card);
+	padding: 18px;
+}
+
+[data-testid="answered-card"] .uppercase {
+	text-transform: none;
+	letter-spacing: 0.02em;
+	font-size: 12px;
+	font-weight: 650;
+}
+
+[data-testid="answered-card"] .rounded-lg.border {
+	border-color: transparent;
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--secondary) 55%, transparent);
+}
+
+/* The question sheet's scroll area leaves room for its action bar. */
+[data-testid="question-dock"] [class*="max-h-[var(--dock-max-h"] {
+	max-height: min(52dvh, 430px) !important;
+}
+
+/* A sheet grabber, the DSH-Go bottom-sheet tell. */
+[data-testid="question-dock"]::before {
+	content: "";
+	display: block;
+	width: 38px;
+	height: 4px;
+	margin: 2px auto 12px;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+}
+
+.dsh-sidebar [data-testid="session-kind-filter"] {
+	border: 0;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--muted) 82%, transparent);
+	padding: 3px;
+	gap: 2px;
+}
+
+.dsh-sidebar [data-testid="session-kind-filter"] button {
+	border-radius: 999px;
+	padding: 7px 10px;
+	font-size: 12px;
+	font-weight: 620;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.dsh-sidebar [data-testid="session-kind-filter"] button.bg-accent {
+	background: var(--card);
+	color: var(--foreground);
+	box-shadow: var(--lh-shadow-chip);
+}
+
+.dsh-sidebar [data-testid="new-session"] {
+	box-shadow: 0 4px 12px color-mix(in oklab, var(--lh-brand) 20%, transparent);
+}
+
+.dsh-sidebar [data-testid="session-search"] + svg,
+.dsh-sidebar [data-testid="session-search"] ~ svg {
+	color: var(--muted-foreground);
+}
+
+/* DSH-Go does not speak in tracked all-caps eyebrows. */
+.uppercase {
+	text-transform: none;
+	letter-spacing: 0.01em;
+}
+
+.tracking-widest,
+.tracking-wider,
+.tracking-wide {
+	letter-spacing: 0.01em;
+}
+
+/* Settings sections: one big title, then grouped white cards. */
+.dsh-settings-content section {
+	padding: 16px 16px 28px;
+}
+
+.dsh-settings-content section > h2 {
+	padding: 2px 4px 2px;
+	font-family: var(--font-ui);
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 1.3;
+}
+
+.dsh-settings-content section .mt-5.border-t {
+	margin-top: 0;
+	border: 0;
+	border-radius: 18px;
+	background: var(--card);
+	padding: 14px 16px;
+	box-shadow: var(--lh-shadow-card);
+}
+
+.dsh-settings-content section .mt-4.flex.flex-col {
+	gap: 10px;
+}
+
+.dsh-settings-content section .mt-5.border-t > :first-child {
+	margin-top: 0;
+}
+
+/* Sentence-case the small in-card section labels. */
+.dsh-settings-content section .mt-5.border-t .text-xs.uppercase {
+	font-size: 12.5px;
+	font-weight: 650;
+	color: var(--muted-foreground);
+}
+
+/* Switches ride the brand color. */
+.dsh-settings-content [role="switch"][data-state="checked"],
+.dsh-settings-content button[aria-checked="true"] {
+	background: var(--lh-brand);
+}
+
+/* DSH-Go's switch is a wide track with a white disc. The app's stock
+   control is an 18px pill with a foreground-colored dot. */
+.dsh-settings-content [role="switch"] {
+	width: 46px;
+	height: 28px;
+	border: 0;
+}
+
+/* The stock "off" fill is bg-muted (#fafafa), invisible on a white card. */
+.dsh-settings-content [role="switch"][aria-checked="false"] {
+	background: var(--border);
+}
+
+.dsh-settings-content [role="switch"] > span {
+	top: 3px;
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgb(16 20 32 / 0.18);
+}
+
+.dsh-settings-content [role="switch"][aria-checked="true"] > span {
+	translate: 20px 0 !important;
+	transform: none !important;
+}
+
+.dsh-settings-content [role="switch"][aria-checked="false"] > span {
+	translate: 3px 0 !important;
+	transform: none !important;
+}
+
+/* The section's own title outranks the eyebrow normalization. */
+.dsh-settings-content section > h2,
+.dsh-settings-content section > h2.uppercase {
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	text-transform: none;
+	color: var(--foreground);
+}
+
+/* A bare settings row (Graph, General) becomes its own soft card. */
+.dsh-settings-content section > div.mt-4.flex.flex-col.gap-3 > [data-testid]:not([class*="mt-5"]) {
+	border-radius: 18px;
+	background: var(--card);
+	padding: 13px 16px;
+	box-shadow: var(--lh-shadow-card);
+}
+
+/* Mono micro-labels inside settings read as quiet sans captions. */
+.dsh-settings-content .font-mono {
+	font-family: var(--font-ui);
+	font-size: 12px;
+}
+
+/* Phase dividers: a hairline and a quiet caption. */
+[data-testid^="phase-divider-"] span[aria-hidden] {
+	border-top-width: 1px;
+	border-top-style: solid;
+	border-color: color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+[data-testid^="phase-divider-"] > span:not([aria-hidden]) {
+	border: 0;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--card) 75%, transparent);
+	padding: 5px 12px;
+	font-size: 12px;
+	font-weight: 650;
+	color: var(--muted-foreground);
+}
+
+/* The plan-block button gets card breathing room. */
+[data-testid="plan-block-full"] {
+	border-radius: 20px;
+	background: color-mix(in oklab, var(--card) 55%, transparent);
+	padding: 10px 12px;
+}
+
+/* The title pill's second line is the live phase, not a brand repeat. */
+.dsh-topbar .dsh-title-sub {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	font-size: 11px;
+	font-weight: 650;
+	color: var(--muted-foreground);
+	white-space: nowrap;
+}
+
+.dsh-topbar .dsh-title-sub [data-testid="phase-chip"] {
+	padding: 0;
+	font-size: 11px;
+	font-weight: 650;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--muted-foreground);
+}
+
+@media (max-width: 420px) {
+	.dsh-topbar .dsh-title-sub {
+		display: inline-flex;
+	}
+}
+
+/* Appearance → Colors: two columns are unusable on a phone — the 160px hex
+   input leaves the label a sliver, so Chinese labels stack one glyph per
+   line. One row per color: label left, hex right, the long hint underneath. */
+@media (max-width: 767.98px) {
+	[data-testid="group-colors"] > .grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 6px 0;
+	}
+
+	[data-testid="group-colors"] [data-testid^="row-color-"] {
+		align-items: center;
+		gap: 10px;
+		padding: 9px 12px;
+		border-radius: 14px;
+		background: var(--card);
+		box-shadow: var(--lh-shadow-chip);
+	}
+
+	[data-testid="group-colors"] [data-testid^="row-color-"] > span:first-child {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	[data-testid="group-colors"] [data-testid^="row-color-"] > span:first-child > span:first-child {
+		white-space: nowrap;
+	}
+
+	[data-testid="group-colors"] [data-testid^="row-color-"] > span:first-child > span + span {
+		display: block;
+		margin-top: 1px;
+		font-size: 11px;
+		line-height: 1.35;
+	}
+
+	[data-testid="group-colors"] [data-testid^="row-color-"] input {
+		width: 108px;
+	}
+
+	[data-testid="group-colors"] [data-testid^="row-color-"] > span:last-child {
+		flex: 0 0 auto;
+	}
+}
