@@ -70,3 +70,6 @@ build/shot-*.png
 /investigation.cany
 /legacy-rust-shell/
 /reference/
+
+# --- 本地工具缓存 ---
+.serena/
