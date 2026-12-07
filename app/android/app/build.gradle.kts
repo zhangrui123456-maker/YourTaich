@@ -1,7 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// The release keystore lives outside version control (key.properties and
+// *.jks are gitignored). Without it, `flutter build apk --release` falls
+// back to the debug key so a fresh checkout still builds.
+val releaseKeyFile = rootProject.file("key.properties")
+val releaseKey: Properties = Properties()
+if (releaseKeyFile.exists()) {
+    releaseKeyFile.inputStream().use { stream -> releaseKey.load(stream) }
 }
 
 android {
@@ -37,20 +48,13 @@ android {
         noCompress += listOf("xz")
     }
 
-    // The release keystore lives outside version control (key.properties and
-    // *.jks are gitignored). Without it, `flutter build apk --release` falls
-    // back to the debug key so a fresh checkout still builds.
-    val releaseKeyFile = rootProject.file("key.properties")
-    val releaseKey = java.util.Properties().apply {
-        if (releaseKeyFile.exists()) releaseKeyFile.inputStream().use { load(it) }
-    }
     if (releaseKeyFile.exists()) {
         signingConfigs {
             create("release") {
-                storeFile = file(releaseKey["storeFile"] as String)
-                storePassword = releaseKey["storePassword"] as String
-                keyAlias = releaseKey["keyAlias"] as String
-                keyPassword = releaseKey["keyPassword"] as String
+                storeFile = rootProject.file(releaseKey.getProperty("storeFile"))
+                storePassword = releaseKey.getProperty("storePassword")
+                keyAlias = releaseKey.getProperty("keyAlias")
+                keyPassword = releaseKey.getProperty("keyPassword")
             }
         }
     }

@@ -82,7 +82,7 @@ flutter build apk --release --target-platform android-arm64
 产物：`app/build/app/outputs/flutter-apk/app-release.apk`（本次约 104 MB，运行时 r4）。
 
 - Flutter 引擎与 AOT 产物只构建 arm64-v8a；少数插件仍会在 APK 里带几十 KB 的其他 ABI 库，不影响运行。
-- `release` 目前使用 debug keystore，便于直接安装；正式分发请替换 `android/app/build.gradle.kts` 的 `signingConfig`。
+- `release` 优先读取 `app/android/key.properties` 指向的 keystore；文件不存在时回退 debug keystore，便于新克隆直接构建。发布构建请自行生成 keystore（`keytool -genkeypair`）并妥善备份：`key.properties` 与 `*.jks` 均已被 gitignore。
 - `minSdk 26`、`targetSdk 28`（PRoot 需要；见 README 限制）。因此 release lint 的 `ExpiredTargetSdkVersion` 被有意关闭（`lint.checkReleaseBuilds = false`），这是侧载构建，不上 Google Play。
 - `compileSdk 36`（`file_picker` 等依赖的最低要求）。
 - `android:extractNativeLibs="true"`、`useLegacyPackaging = true`，确保 PRoot 二进制落到 `nativeLibraryDir`。
