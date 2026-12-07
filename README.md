@@ -164,7 +164,7 @@ flutter build apk --release --target-platform android-arm64
 
 产物：`app/build/app/outputs/flutter-apk/app-release.apk`（约 104 MB，含 r4 运行时）。
 
-> 若仓库路径含中文，release AOT 会失败；先 `subst X: "<仓库路径>"`，再从 `X:\app` 构建。详见 [docs/BUILD.md](docs/BUILD.md)。
+> 若仓库路径含中文，release 构建会失败或产出缺少图标字体的 APK；请把 `app/` 复制到纯英文真实目录（`subst`/junction 不够）再构建。详见 [docs/BUILD.md](docs/BUILD.md)。
 
 > 运行时包约 100–200 MB，APK 会相应变大。首次启动在手机上解压约需 1–3 分钟。
 
@@ -324,7 +324,7 @@ flutter build apk --release --target-platform android-arm64
 
 Output: `app/build/app/outputs/flutter-apk/app-release.apk` (~104 MB, with runtime r4).
 
-> Release AOT builds fail if the repository path contains non-ASCII characters; run `subst X: "<repo path>"` and build from `X:\app`. See [docs/BUILD.md](docs/BUILD.md).
+> Release builds fail, or ship an APK without icon fonts, if the repository path contains non-ASCII characters; copy `app/` to a real ASCII-only directory first (`subst`/junctions are not enough). See [docs/BUILD.md](docs/BUILD.md).
 
 > The runtime archive is 100–200 MB, so the APK is large. First launch extracts it on the phone (1–3 minutes).
 

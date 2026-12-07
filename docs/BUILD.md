@@ -90,15 +90,24 @@ flutter build apk --release --target-platform android-arm64
 
 ### 中文 / 非 ASCII 路径
 
-Gradle 阶段已用 `android.overridePathCheck=true` 放行；但 **Flutter 的 release AOT 快照器**在 Windows 上仍无法读取含中文的 `app.dill` 路径（debug 构建不受影响）。用 `subst` 给项目映射一个纯英文盘符即可，不需要移动文件：
+Gradle 阶段已用 `android.overridePathCheck=true` 放行；但 **Flutter 的 release AOT 快照器和资产打包**在 Windows 上无法正确处理含中文的路径：`app.dill` 读取失败，即使构建“成功”，`flutter_assets` 也可能为空，装到手机上表现为文字正常、图标全部变成方框。`subst` 映射盘符并不能可靠绕过（路径会被规范化回中文真实路径）。
+
+请把项目复制到一个**纯英文的真实目录**再构建（`subst`/junction 不算）：
 
 ```powershell
-subst X: "E:\逆向工程\YourTaich"
-cd X:\app
+robocopy "E:\逆向工程\YourTaich\app" "E:\yt-build\app" /E /XD build .dart_tool .gradle
+cd E:\yt-build\app
+flutter pub get
 flutter build apk --release --target-platform android-arm64
 ```
 
-构建完成后可 `subst X: /D` 解除映射。APK 仍会写回原目录（`E:\逆向工程\YourTaich\app\build\...`）。
+构建完成后检查 APK 里确实有字体与资产清单，再分发：
+
+```powershell
+unzip -l app-release.apk | findstr /I "FontManifest materialicons"
+```
+
+APK 仍可复制回原仓库的 `app/build/app/outputs/flutter-apk/`。
 
 ### 依赖下载慢
 
